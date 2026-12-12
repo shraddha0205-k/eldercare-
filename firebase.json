@@ -1,0 +1,15 @@
+{
+  "auth": {
+    "providers": {
+      "emailPassword": false,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "ElderCareConnect Portal",
+        "supportEmail": "omkarsnaik999@gmail.com",
+        "authorizedRedirectUris": [
+          "https://oldage-portal.vercel.app",
+          "http://localhost:5173"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Core Surface & Ink Tokens (Coastal Mineral + Deep Botanical Spruce) */
+    --bg-canvas: #F7F9F8;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EEF3F1;
+    --bg-dark: #102624;
+
+    --ink-primary: #132221;
+    --ink-secondary: #475856;
+    --ink-muted: #5E6F6D;
+
+    --border-hairline: #D7E1DF;
+    --border-strong: #B4C5C2;
+
+    --accent-primary: #0F5E59;
+    --accent-primary-hover: #0B4743;
+    --accent-soft: #E5F2F0;
+
+    --semantic-sos: #B91C1C;
+    --semantic-safe: #15803D;
+    --semantic-warn: #B45309;
+
+    /* Motion Tokens (animate skill) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* Typography Stack */
+    --font-heading: 'Plus Jakarta Sans', 'Noto Sans Kannada', 'Noto Sans Devanagari', system-ui, sans-serif;
+    --font-body: 'Atkinson Hyperlegible', 'Noto Sans Kannada', 'Noto Sans Devanagari', system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: var(--ink-primary);
+    background-color: var(--bg-canvas);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  /* Consistent, accessible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    text-align: left;
+  }
+}
+
+/* Tabular figures for clinical readings, counts, timestamps, and INR billing */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessibility font scale — root-proportional scaling so large headings never shrink */
+html:has(body.font-scale-normal) {
+  font-size: 16px;
+}
+
+html:has(body.font-scale-large) {
+  font-size: 18px;
+}
+
+html:has(body.font-scale-xlarge) {
+  font-size: 20px;
+}
+
+/* High Contrast Mode for elderly visual accessibility (WCAG AAA contrast, dark slate base) */
+body.high-contrast-mode {
+  background-color: #0D1414 !important;
+  color: #F8FAFC !important;
+}
+
+body.high-contrast-mode header,
+body.high-contrast-mode main,
+body.high-contrast-mode section,
+body.high-contrast-mode footer,
+body.high-contrast-mode nav,
+body.high-contrast-mode [class*="bg-white"],
+body.high-contrast-mode [class*="bg-[#F7F9F8]"],
+body.high-contrast-mode [class*="bg-[#EEF3F1]"],
+body.high-contrast-mode [class*="bg-[#E5F2F0]"],
+body.high-contrast-mode [class*="bg-rose-"],
+body.high-contrast-mode [class*="bg-amber-"],
+body.high-contrast-mode [class*="bg-emerald-"] {
+  background-color: #13201F !important;
+  color: #F8FAFC !important;
+  border-color: #FACC15 !important;
+}
+
+body.high-contrast-mode [class*="bg-[#102624]"],
+body.high-contrast-mode [class*="bg-[#16312E]"],
+body.high-contrast-mode [class*="bg-[#173532]"],
+body.high-contrast-mode [class*="bg-[#0D1E1C]"],
+body.high-contrast-mode [class*="bg-[#0F5E59]"] {
+  background-color: #0D1414 !important;
+  color: #FFFFFF !important;
+  border-color: #FACC15 !important;
+}
+
+body.high-contrast-mode [class*="bg-[#B91C1C]"],
+body.high-contrast-mode [class*="bg-[#991B1B]"] {
+  background-color: #991B1B !important;
+  color: #FFFFFF !important;
+  border-color: #FACC15 !important;
+}
+
+body.high-contrast-mode p,
+body.high-contrast-mode span,
+body.high-contrast-mode label,
+body.high-contrast-mode div,
+body.high-contrast-mode td,
+body.high-contrast-mode th,
+body.high-contrast-mode li,
+body.high-contrast-mode strong,
+body.high-contrast-mode a,
+body.high-contrast-mode h1,
+body.high-contrast-mode h2,
+body.high-contrast-mode h3,
+body.high-contrast-mode h4 {
+  color: #F8FAFC !important;
+}
+
+body.high-contrast-mode input,
+body.high-contrast-mode select,
+body.high-contrast-mode textarea {
+  background-color: #0D1414 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FACC15 !important;
+}
+
+body.high-contrast-mode button {
+  background-color: #13201F !important;
+  color: #FACC15 !important;
+  border: 2px solid #FACC15 !important;
+}
+
+body.high-contrast-mode button[aria-pressed="true"],
+body.high-contrast-mode button[aria-selected="true"],
+body.high-contrast-mode button[aria-checked="true"] {
+  background-color: #FACC15 !important;
+  color: #0D1414 !important;
+}
+
+body.high-contrast-mode button[aria-pressed="true"] *,
+body.high-contrast-mode button[aria-selected="true"] *,
+body.high-contrast-mode button[aria-checked="true"] * {
+  color: #0D1414 !important;
+}
+
+body.high-contrast-mode [class*="bg-[#B91C1C]"] *,
+body.high-contrast-mode [class*="bg-[#B91C1C]"] {
+  background-color: #991B1B !important;
+  color: #FFFFFF !important;
+}
+
+/* Mirror video stream for selfie camera */
+.mirror {
+  transform: scaleX(-1);
+}
+
+/* Modal & Toast hardware-accelerated entrances */
+@keyframes uiModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes uiFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes uiToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ui-modal-panel {
+  animation: uiModalIn 220ms var(--ease-out) both;
+}
+
+.ui-modal-backdrop {
+  animation: uiFadeIn 200ms var(--ease-out) both;
+}
+
+.ui-toast-enter {
+  animation: uiToastIn 260ms var(--ease-out) both;
+}
+
+.ui-fade-in {
+  animation: uiFadeIn 160ms var(--ease-out) both;
+}
+
+.ui-press {
+  transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.ui-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Pointer-gated hover micro-lift (no false touch hovers) */
+@media (hover: hover) and (pointer: fine) {
+  .ui-card-hover {
+    transition: border-color 180ms ease, box-shadow 200ms var(--ease-out), transform 200ms var(--ease-out);
+  }
+  .ui-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -10px rgba(15, 94, 89, 0.14);
+  }
+}
+
+/* Accessible tiered reduced motion (WCAG 2.3.3 / C39) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ui-modal-panel,
+  .ui-toast-enter,
+  .ui-fade-in {
+    animation-name: uiFadeIn !important;
+    animation-duration: 140ms !important;
+  }
+
+  .ui-card-hover:hover {
+    transform: none !important;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #EEF3F1;
+}
+::-webkit-scrollbar-thumb {
+  background: #B4C5C2;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8AA29E;
+}
